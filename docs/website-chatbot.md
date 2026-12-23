@@ -12,6 +12,21 @@ uvicorn workbench.website_app:app --host 127.0.0.1 --port 8000
 
 Open http://127.0.0.1:8000/chatbot and click Chat. Check /health for process liveness.
 
+## Try the dummy demo without a key
+
+Set the demo provider and start the standalone service. This mode uses fixed sample replies and makes no external AI requests.
+
+```bash
+CHAT_PROVIDER=demo uvicorn workbench.website_app:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/chatbot and click Chat. Try “hello” or “What is the price?”. On PowerShell set `$env:CHAT_PROVIDER="demo"` before running uvicorn.
+
+```bash
+docker build -f Dockerfile.chatbot -t website-chatbot .
+docker run --rm -p 127.0.0.1:8000:8000 -e CHAT_PROVIDER=demo website-chatbot
+```
+
 ## Providers
 
 ### Ollama, local inference

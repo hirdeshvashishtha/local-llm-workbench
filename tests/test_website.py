@@ -63,3 +63,12 @@ def test_rate_limit(monkeypatch):
         body = {"messages": [{"role": "user", "content": "Hi"}]}
         assert client.post("/website-chat", json=body).status_code == 200
         assert client.post("/website-chat", json=body).status_code == 429
+
+
+def test_demo_without_provider(monkeypatch):
+    monkeypatch.setenv("CHAT_PROVIDER", "demo")
+    monkeypatch.setattr(website, "_hits", {})
+    with TestClient(create_app()) as client:
+        reply = client.post("/website-chat", json={"messages": [{"role": "user", "content": "hello"}]})
+        assert reply.status_code == 200
+        assert reply.json()["message"].startswith("Demo reply:")

@@ -30,6 +30,8 @@ See the [model guide](docs/model-guide.md) for model licenses and examples. Host
 
 ## Website chatbot
 
+Try the [key-free dummy demo](docs/website-chatbot.md#try-the-dummy-demo-without-a-key) with `CHAT_PROVIDER=demo`. It returns clearly labeled sample replies.
+
 The standalone chatbot supports local Ollama, OpenAI and Groq. It includes an embeddable widget and a demo. See the [complete setup guide](docs/website-chatbot.md) for provider configuration, deployment and website integration.
 
 ```bash

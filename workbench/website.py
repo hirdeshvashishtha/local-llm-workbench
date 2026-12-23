@@ -60,6 +60,13 @@ async def _request_json(url, payload, headers=None):
 
 async def provider_reply(messages):
     provider = os.getenv("CHAT_PROVIDER", "ollama").lower()
+    if provider == "demo":
+        text = messages[-1].content.casefold()
+        if "price" in text or "cost" in text:
+            return "Demo reply: plans would be listed on the pricing page."
+        if "hello" in text or "hi" == text.strip():
+            return "Demo reply: hello! Ask about pricing or support."
+        return "Demo reply: this is a simulated chatbot. Connect a provider for live AI responses."
     model = os.getenv("CHAT_MODEL", "llama3.2" if provider == "ollama" else "")
     instruction = os.getenv("CHAT_SYSTEM_PROMPT", "You are a helpful website assistant. Be concise. Say when you do not know.")
     turns = [m.model_dump() for m in messages]
