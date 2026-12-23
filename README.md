@@ -17,7 +17,26 @@ uvicorn workbench.main:app --reload
 
 On Windows activate with `.venv\\Scripts\\Activate.ps1`. Open http://127.0.0.1:8000/docs for the interactive API. Use `GET /models` to see installed model names.
 
-See the [model guide](docs/model-guide.md) for downloadable model options and license notes.
+## Model and provider links
+
+| Option | Description | Setup |
+| --- | --- | --- |
+| [Llama 3.2](https://ollama.com/library/llama3.2) | Small local chat and summarization models | `ollama pull llama3.2` |
+| [Qwen3 4B](https://ollama.com/library/qwen3:4b) | Local text generation and structured output | `ollama pull qwen3:4b` |
+| [OpenAI API](https://platform.openai.com/docs/api-reference/responses) | Hosted chatbot provider, usage may be billed | [API keys](https://platform.openai.com/api-keys) |
+| [Groq API](https://console.groq.com/docs/openai) | Hosted chatbot provider with a limited free plan | [Console](https://console.groq.com/) |
+
+See the [model guide](docs/model-guide.md) for model licenses and examples. Hosted providers are supported by the standalone website chatbot.
+
+## Website chatbot
+
+The standalone chatbot supports local Ollama, OpenAI and Groq. It includes an embeddable widget and a demo. See the [complete setup guide](docs/website-chatbot.md) for provider configuration, deployment and website integration.
+
+```bash
+uvicorn workbench.website_app:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/chatbot after configuring a provider.
 
 ## API
 
