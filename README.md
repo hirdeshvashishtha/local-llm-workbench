@@ -17,6 +17,8 @@ uvicorn workbench.main:app --reload
 
 On Windows activate with `.venv\\Scripts\\Activate.ps1`. Open http://127.0.0.1:8000/docs for the interactive API. Use `GET /models` to see installed model names.
 
+See the [model guide](docs/model-guide.md) for downloadable model options and license notes.
+
 ## API
 
 - `GET /health` checks the workbench process.
